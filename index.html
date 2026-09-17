@@ -175,6 +175,33 @@
   .contact-details a:hover{color:var(--blue);}
   .contact-sub{color:var(--slate);font-size:0.9rem;}
 
+  /* Quote form */
+  .quote-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;}
+  .quote-grid .eyebrow{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:0.04em;font-size:0.85rem;margin-bottom:10px;}
+  .quote-grid h2{font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:28px;}
+  .quote-grid .contact-details{display:block;margin-top:0;}
+  .quote-form{background:var(--cream);border:1px solid rgba(7,47,95,0.08);border-radius:var(--radius);padding:36px;}
+  .form-field{
+    width:100%;padding:14px 16px;margin-bottom:16px;
+    border:1px solid rgba(7,47,95,0.2);border-radius:8px;
+    font-family:inherit;font-size:1rem;color:var(--ink);background:var(--white);
+  }
+  .form-field:focus{outline:none;border-color:var(--blue);}
+  .interest-row{display:flex;gap:22px;margin-bottom:20px;flex-wrap:wrap;}
+  .interest-row label, .consent-check label{
+    display:flex;align-items:center;gap:8px;font-size:0.97rem;color:var(--ink);cursor:pointer;
+  }
+  .interest-row input, .consent-check input{width:16px;height:16px;accent-color:var(--blue);}
+  .consent-text{color:var(--slate);font-size:0.83rem;line-height:1.55;margin-bottom:18px;}
+  .consent-text a{color:var(--blue);text-decoration:underline;}
+  .consent-check{margin-bottom:12px;}
+  .quote-form button{width:100%;margin-top:8px;justify-content:center;}
+  .form-status{margin-top:14px;font-size:0.9rem;color:var(--slate);}
+
+  @media (max-width: 900px){
+    .quote-grid{grid-template-columns:1fr;}
+  }
+
   /* Footer */
   footer{background:var(--cream);border-top:1px solid rgba(7,47,95,0.1);padding:64px 0 28px;}
   .footer-grid{display:grid;grid-template-columns:1.3fr 0.9fr 1.1fr;gap:40px;padding-bottom:40px;}
@@ -329,30 +356,57 @@
 
 <section class="block" id="contacto">
   <div class="wrap">
-    <div class="contact-info reveal contact-centered">
-      <h2>Contáctenos</h2>
-      <p>Estamos aquí para atenderle.</p>
-      <ul class="contact-details">
-        <li>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18s6.5-5.6 6.5-10.3A6.5 6.5 0 003.5 7.7C3.5 12.4 10 18 10 18z" stroke="#1261A0" stroke-width="1.6"/><circle cx="10" cy="7.7" r="2.2" stroke="#1261A0" stroke-width="1.6"/></svg>
-          1317 Grand Ave Ste 200<br>Glenwood Springs, CO 81601
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 4h3l1.5 4-2 1.3a10 10 0 004.7 4.7l1.3-2 4 1.5v3a1.5 1.5 0 01-1.6 1.5A14 14 0 013.5 5.6 1.5 1.5 0 015 4z" stroke="#1261A0" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          <span><a href="tel:9709688080">(970) 968-8080</a><br><span class="contact-sub">Puede llamar o enviar un mensaje de texto</span></span>
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5" stroke="#1261A0" stroke-width="1.6"/><path d="M3 6l7 5 7-5" stroke="#1261A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <a href="mailto:hola@brysonseguros.com">hola@brysonseguros.com</a>
-        </li>
-        <li>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#1261A0" stroke-width="1.6"/><path d="M10 6v4l3 2" stroke="#1261A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Lunes a Viernes, 9:00 a.m. – 5:00 p.m. MST
-        </li>
-      </ul>
+    <div class="quote-grid">
+      <div class="reveal">
+        <p class="eyebrow">Cotización Gratis</p>
+        <h2>Asegure el Futuro de su Familia con Nosotros</h2>
+        <ul class="contact-details">
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 4h3l1.5 4-2 1.3a10 10 0 004.7 4.7l1.3-2 4 1.5v3a1.5 1.5 0 01-1.6 1.5A14 14 0 013.5 5.6 1.5 1.5 0 015 4z" stroke="#1261A0" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span><a href="tel:9709688080">(970) 968-8080</a><br><span class="contact-sub">Puede llamar o enviar un mensaje de texto</span></span>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5" stroke="#1261A0" stroke-width="1.6"/><path d="M3 6l7 5 7-5" stroke="#1261A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <a href="mailto:hola@brysonseguros.com">hola@brysonseguros.com</a>
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18s6.5-5.6 6.5-10.3A6.5 6.5 0 003.5 7.7C3.5 12.4 10 18 10 18z" stroke="#1261A0" stroke-width="1.6"/><circle cx="10" cy="7.7" r="2.2" stroke="#1261A0" stroke-width="1.6"/></svg>
+            1317 Grand Ave Ste 200<br>Glenwood Springs, CO 81601
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="#1261A0" stroke-width="1.6"/><path d="M10 6v4l3 2" stroke="#1261A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Lunes a Viernes, 9:00 a.m. – 5:00 p.m. MST
+          </li>
+        </ul>
+      </div>
+
+      <form class="quote-form reveal" id="quoteForm">
+        <input class="form-field" type="text" id="qName" name="name" placeholder="Nombre" required>
+        <input class="form-field" type="email" id="qEmail" name="email" placeholder="Correo Electrónico" required>
+        <input class="form-field" type="tel" id="qPhone" name="phone" placeholder="Teléfono" required>
+
+        <div class="interest-row">
+          <label><input type="checkbox" name="interest" value="Hogar"> Hogar</label>
+          <label><input type="checkbox" name="interest" value="Auto"> Auto</label>
+          <label><input type="checkbox" name="interest" value="Comercial"> Comercial</label>
+        </div>
+
+        <p class="consent-text">By providing your phone number and checking this box, you agree to receive SMS/text messages from Bryson Insurance Agency regarding insurance quotes, policy review reminders, renewal follow-ups, appointment reminders, customer care, and marketing messages related to insurance products and services, including home and auto bundle quote opportunities. You are opting into marketing texts if you select the marketing text message option. Message frequency may vary. Standard message and data rates may apply. Reply STOP to opt out. Reply HELP for help. We will not share or sell mobile information with third parties for promotional or marketing purposes. Consent is not a condition of purchase. For more information, please review our <a href="privacy-policy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a>.</p>
+
+        <div class="consent-check">
+          <label><input type="checkbox" id="qMarketing" name="marketingConsent"> Yes, I would like to receive marketing text messages</label>
+        </div>
+        <div class="consent-check">
+          <label><input type="checkbox" id="qNonMarketing" name="nonMarketingConsent"> Yes, I would like to receive non-marketing text messages</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <p class="form-status" id="formStatus"></p>
+      </form>
     </div>
   </div>
 </section>
+
 
 <footer>
   <div class="wrap">
@@ -388,6 +442,36 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const quoteForm = document.getElementById('quoteForm');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const email = document.getElementById('qEmail').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      const interests = Array.from(quoteForm.querySelectorAll('input[name="interest"]:checked')).map(i => i.value);
+      const marketing = document.getElementById('qMarketing').checked ? 'Sí' : 'No';
+      const nonMarketing = document.getElementById('qNonMarketing').checked ? 'Sí' : 'No';
+
+      const subject = encodeURIComponent('Nueva solicitud de cotización - ' + name);
+      const bodyLines = [
+        'Nombre: ' + name,
+        'Correo: ' + email,
+        'Teléfono: ' + phone,
+        'Interesado en: ' + (interests.length ? interests.join(', ') : 'No especificado'),
+        'Consiente mensajes de texto de marketing: ' + marketing,
+        'Consiente mensajes de texto no relacionados con marketing: ' + nonMarketing
+      ];
+      const body = encodeURIComponent(bodyLines.join('\n'));
+
+      window.location.href = 'mailto:hola@brysonseguros.com?subject=' + subject + '&body=' + body;
+
+      const status = document.getElementById('formStatus');
+      if (status) status.textContent = 'Abriendo su aplicación de correo para enviar la solicitud…';
+    });
+  }
+
 
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
