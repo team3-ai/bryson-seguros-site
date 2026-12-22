@@ -271,7 +271,7 @@
       <a class="navlink" href="#contacto">Contacto</a>
     </nav>
     <div class="header-cta">
-      <span class="header-phone">(970) 968-8080</span>
+      <a class="header-phone" href="tel:9705000005">(970) 500-0005</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
@@ -284,7 +284,7 @@
     <div class="reveal in">
       <h1>Buscamos la mejor protección al mejor precio.</h1>
       <div class="hero-actions">
-        <a href="#contacto" class="btn btn-primary">Cotización Gratis</a>
+        <a href="find-coverage.html" class="btn btn-primary">Cotización Gratis</a>
       </div>
     </div>
     <div class="hero-photo reveal in">
@@ -363,7 +363,7 @@
         <ul class="contact-details">
           <li>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3.5 4h3l1.5 4-2 1.3a10 10 0 004.7 4.7l1.3-2 4 1.5v3a1.5 1.5 0 01-1.6 1.5A14 14 0 013.5 5.6 1.5 1.5 0 015 4z" stroke="#1261A0" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <span><a href="tel:9709688080">(970) 968-8080</a><br><span class="contact-sub">Puede llamar o enviar un mensaje de texto</span></span>
+            <span><a href="tel:9705000005">(970) 500-0005</a><br><span class="contact-sub">Puede llamar o enviar un mensaje de texto</span></span>
           </li>
           <li>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5" stroke="#1261A0" stroke-width="1.6"/><path d="M3 6l7 5 7-5" stroke="#1261A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -400,6 +400,7 @@
           <label><input type="checkbox" id="qNonMarketing" name="nonMarketingConsent"> Yes, I would like to receive non-marketing text messages</label>
         </div>
 
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <button type="submit" class="btn btn-primary">Enviar</button>
         <p class="form-status" id="formStatus"></p>
       </form>
@@ -427,7 +428,7 @@
         <h4>Contáctenos</h4>
         <ul>
           <li>1317 Grand Ave Ste 200<br>Glenwood Springs, CO 81601</li>
-          <li><a href="tel:9709688080">(970) 968-8080</a></li>
+          <li><a href="tel:9705000005">(970) 500-0005</a></li>
           <li><a href="mailto:hola@brysonseguros.com">hola@brysonseguros.com</a></li>
         </ul>
       </div>
@@ -454,21 +455,54 @@
       const marketing = document.getElementById('qMarketing').checked ? 'Sí' : 'No';
       const nonMarketing = document.getElementById('qNonMarketing').checked ? 'Sí' : 'No';
 
-      const subject = encodeURIComponent('Nueva solicitud de cotización - ' + name);
-      const bodyLines = [
-        'Nombre: ' + name,
-        'Correo: ' + email,
-        'Teléfono: ' + phone,
-        'Interesado en: ' + (interests.length ? interests.join(', ') : 'No especificado'),
-        'Consiente mensajes de texto de marketing: ' + marketing,
-        'Consiente mensajes de texto no relacionados con marketing: ' + nonMarketing
-      ];
-      const body = encodeURIComponent(bodyLines.join('\n'));
-
-      window.location.href = 'mailto:hola@brysonseguros.com?subject=' + subject + '&body=' + body;
-
       const status = document.getElementById('formStatus');
-      if (status) status.textContent = 'Abriendo su aplicación de correo para enviar la solicitud…';
+      const btn = quoteForm.querySelector('button[type="submit"]');
+      if (quoteForm.botcheck && quoteForm.botcheck.checked) return;
+
+      // Web3Forms: commercial-only requests go to commercial@, everything else to bryson@
+      const KEY_COMMERCIAL = '94f815cd-39fe-4fed-a602-f93aca8d8c45';
+      const KEY_SALES = 'ce569b44-9947-4d73-89e7-260d94e2511b';
+      const isBiz = interests.length === 1 && interests[0] === 'Comercial';
+
+      const payload = {
+        access_key: isBiz ? KEY_COMMERCIAL : KEY_SALES,
+        subject: '[ESPAÑOL] Nueva solicitud de cotización - ' + name + ' - Bryson Seguros website',
+        from_name: 'Bryson Seguros Website',
+        replyto: email,
+        'Preferred language': 'SPANISH',
+        'Nombre': name,
+        'Correo': email,
+        'Teléfono': phone,
+        'Interesado en': interests.length ? interests.join(', ') : 'No especificado',
+        'Consiente mensajes de texto de marketing': marketing,
+        'Consiente mensajes de texto no relacionados con marketing': nonMarketing,
+        'Source': 'brysonseguros.com home page form',
+        botcheck: false
+      };
+
+      btn.disabled = true;
+      const oldLabel = btn.textContent;
+      btn.textContent = 'Enviando…';
+      status.style.color = '';
+      status.textContent = '';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(r => r.json())
+        .then(j => {
+          if (!j.success) throw new Error(j.message);
+          quoteForm.reset();
+          status.style.color = 'var(--navy)';
+          status.textContent = '¡Gracias, ' + name + '! Recibimos su solicitud. Le contactamos pronto, de lunes a viernes de 9 a.m. a 5 p.m.';
+        })
+        .catch(() => {
+          status.style.color = '#C0392B';
+          status.textContent = 'No se pudo enviar. Por favor llámenos o mándenos un texto al (970) 500-0005.';
+        })
+        .finally(() => { btn.disabled = false; btn.textContent = oldLabel; });
     });
   }
 
