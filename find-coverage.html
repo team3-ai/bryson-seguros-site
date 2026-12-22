@@ -339,7 +339,21 @@ const S = {
   open:{}, picked:new Set(), auto:{}, state:'', notes:'', smsSvc:false, smsMkt:false, website:''
 };
 const qs = new URLSearchParams(location.search);
-const SOURCE = qs.get('src') || qs.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct');
+function detectApp(){
+  const ua = navigator.userAgent || '';
+  if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)) return 'tiktok';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) return 'facebook';
+  if (/WhatsApp/i.test(ua)) return 'whatsapp';
+  if (/Snapchat/i.test(ua)) return 'snapchat';
+  if (/LinkedInApp/i.test(ua)) return 'linkedin';
+  return '';
+}
+function externalReferrer(){
+  try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h : ''; } catch(e){ return ''; }
+}
+// Where the visitor came from: ?src= tag, else the app they opened the link in, else the site that linked here
+const SOURCE = qs.get('src') || qs.get('utm_source') || detectApp() || externalReferrer() || 'direct';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

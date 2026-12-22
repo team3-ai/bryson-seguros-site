@@ -444,6 +444,17 @@
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
+  function detectApp(){
+    const ua = navigator.userAgent || '';
+    if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)) return 'tiktok';
+    if (/Instagram/i.test(ua)) return 'instagram';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) return 'facebook';
+    if (/WhatsApp/i.test(ua)) return 'whatsapp';
+    if (/Snapchat/i.test(ua)) return 'snapchat';
+    if (/LinkedInApp/i.test(ua)) return 'linkedin';
+    return '';
+  }
+
   const quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
     quoteForm.addEventListener('submit', function(e){
@@ -474,7 +485,7 @@
         'Interesado en': interests.length ? interests.join(', ') : 'No especificado',
         'Consiente mensajes de texto de marketing': marketing,
         'Consiente mensajes de texto no relacionados con marketing': nonMarketing,
-        'Source': 'brysonseguros.com home page form',
+        'Source': 'brysonseguros.com home page form' + (detectApp() ? ' (' + detectApp() + ')' : ''),
         botcheck: false
       };
 
