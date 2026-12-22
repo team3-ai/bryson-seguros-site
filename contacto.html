@@ -3,18 +3,664 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contacto | Bryson Insurance Agency</title>
-<meta name="description" content="Seguros para negocios, contratistas y familias. Le atendemos en español o en inglés.">
-<meta name="robots" content="noindex">
-<meta property="og:title" content="Contacto | Bryson Insurance Agency">
+<title>Encontremos su cobertura | Bryson Insurance Agency</title>
+<meta name="description" content="Seguros para negocios, contratistas y familias en Colorado y Texas. Le atendemos en español o en inglés. Insurance for businesses and families, in Spanish or English.">
+<meta name="theme-color" content="#072F5F">
+<link rel="icon" href="/logo.png">
+<meta property="og:site_name" content="Bryson Insurance Agency">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Encontremos su cobertura | Bryson Insurance Agency">
 <meta property="og:description" content="Le atendemos en español o en inglés. We help in Spanish or English.">
 <meta property="og:image" content="https://brysonseguros.com/logo.png">
-<link rel="canonical" href="https://brysonseguros.com/find-coverage">
-<!-- Short link for social bios: sends visitors to the find-coverage form, keeping any ?src= tag -->
-<script>location.replace('/find-coverage' + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=/find-coverage">
+<link rel="canonical" href="https://brysonseguros.com/contacto">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#072F5F; --blue:#1261A0; --orange:#FF9F0F; --orange-deep:#F08C00; --cream:#FAF7F1; --white:#FFFFFF;
+    --ink:#16273B; --slate:#55677A; --line:rgba(7,47,95,.2); --line-soft:rgba(7,47,95,.08);
+    --err:#C0392B; --radius:10px; --hdr:80px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{font-family:'Work Sans',sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Zilla Slab',serif;font-weight:700;line-height:1.14;color:var(--navy);letter-spacing:-.01em;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- Header (matches brysonseguros.com) ---------- */
+  header.main{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line-soft);}
+  .nav-row{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 28px;}
+  .logo img{height:76px;width:auto;display:block;}
+  .logo-name{display:none;}
+  .call-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:600;font-size:.97rem;color:var(--white);background:var(--navy);border-radius:6px;padding:12px 20px;transition:transform .15s ease,box-shadow .15s ease;}
+  .call-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(7,47,95,.35);}
+  .call-btn svg{width:17px;height:17px;}
+
+  /* ---------- Hero / language ---------- */
+  .fc-hero{background:linear-gradient(155deg,var(--navy) 0%,var(--blue) 100%);padding:64px 0 60px;color:var(--white);transition:padding .3s ease;}
+  .eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+  .fc-lang-card h2{color:var(--white);font-size:clamp(2rem,4.6vw,2.9rem);margin-bottom:10px;}
+  .fc-lang-sub{color:rgba(255,255,255,.78);font-size:1.15rem;margin-bottom:30px;}
+  .fc-lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fc-lang-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:20px 22px;border-radius:var(--radius);border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:var(--white);cursor:pointer;text-align:left;transition:transform .15s ease,background .15s ease,border-color .15s ease;}
+  .fc-lang-btn b{font-family:'Zilla Slab',serif;font-weight:700;font-size:1.6rem;}
+  .fc-lang-btn span{font-size:.95rem;color:rgba(255,255,255,.75);}
+  .fc-lang-btn:hover{transform:translateY(-2px);border-color:var(--white);background:rgba(255,255,255,.14);}
+  .fc-lang-btn.active{background:var(--orange);border-color:var(--orange);color:var(--navy);}
+  .fc-lang-btn.active span{color:var(--navy);}
+  body:not(.no-lang) .fc-hero{padding:16px 0;}
+  .fc-hero .fc-recap{color:rgba(255,255,255,.85);}
+  .fc-hero .fc-recap span{color:var(--white);font-weight:600;}
+  .fc-hero .fc-edit{color:var(--orange);}
+
+  /* ---------- Progress ---------- */
+  .fc-progress{position:sticky;top:var(--hdr);z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line-soft);padding:12px 0 10px;}
+  body.no-lang .fc-progress{display:none;}
+  .fc-vial{display:flex;height:8px;border-radius:999px;background:#E6EBF1;overflow:hidden;}
+  .fc-layer{display:block;height:100%;width:calc(var(--f) * 33.333%);transition:width 1.2s cubic-bezier(.22,.8,.3,1);}
+  .fc-layer.l1{--f:var(--f1);background:var(--orange);}
+  .fc-layer.l2{--f:var(--f2);background:var(--blue);}
+  .fc-layer.l3{--f:var(--f3);background:var(--navy);}
+  .fc-legend{list-style:none;display:flex;margin-top:6px;}
+  .fc-legend li{flex:1;text-align:center;font-size:.8rem;font-weight:500;color:#8796A6;}
+  .fc-legend li.full{color:var(--navy);font-weight:700;}
+  .fc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ---------- Steps ---------- */
+  .fc-section{padding:32px 0 88px;}
+  .fc-card{background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--radius);padding:32px;margin-bottom:24px;scroll-margin-top:calc(var(--hdr) + 70px);}
+  .fc-card.fc-reveal{animation:fcIn .45s ease both;}
+  @keyframes fcIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+  .fc-card h3{font-size:clamp(1.6rem,3.4vw,2rem);margin-bottom:20px;}
+  .fc-hint{color:var(--slate);font-size:1rem;margin:-8px 0 22px;}
+
+  .fc-recap{display:none;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:1rem;color:var(--slate);}
+  .fc-recap span{color:var(--navy);font-weight:600;}
+  .fc-edit{background:none;border:0;padding:0;font-size:.95rem;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  .fc-collapsed > *:not(.fc-recap){display:none !important;}
+  .fc-collapsed .fc-recap{display:flex;}
+  .fc-card.fc-collapsed{padding:18px 24px;background:var(--white);}
+
+  .fc-field{margin-bottom:16px;}
+  .fc-field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fc-field label{display:block;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .fc-field input[type=text],.fc-field input[type=email],.fc-field input[type=tel],.fc-field select,.fc-field textarea{
+    width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--white);
+    font-family:inherit;font-size:1.05rem;color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+  .fc-field input:focus,.fc-field select:focus,.fc-field textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,97,160,.15);}
+  .fc-field input::placeholder,.fc-field textarea::placeholder{color:#8C99A7;}
+  .fc-field select{appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px;background-repeat:no-repeat;}
+  .fc-field textarea{min-height:120px;resize:vertical;line-height:1.55;}
+  .fc-error{color:var(--err);font-size:.88rem;margin-top:6px;display:none;}
+  .fc-field.invalid input,.fc-field.invalid select{border-color:var(--err);}
+  .fc-field.invalid .fc-error,.fc-block.invalid > .fc-error{display:block;}
+
+  .fc-nice-msg{font-family:'Zilla Slab',serif;font-weight:700;font-size:1.5rem;color:var(--navy);margin:22px 0 2px;}
+  .fc-q{color:var(--slate);margin-bottom:14px;}
+  .fc-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+  .fc-pill{min-height:50px;padding:12px 20px;border:1.5px solid var(--line);border-radius:8px;background:var(--white);color:var(--navy);font-weight:600;font-size:1rem;cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+  .fc-pill:hover{border-color:var(--blue);}
+  .fc-pill.active{background:var(--navy);border-color:var(--navy);color:var(--white);}
+  .fc-cat{display:inline-flex;align-items:center;gap:10px;font-family:'Zilla Slab',serif;font-weight:700;font-size:1.15rem;}
+  .fc-cat svg{transition:transform .2s ease;}
+  .fc-cat.active svg{transform:rotate(45deg);}
+  .fc-panel{display:none;flex:0 0 100%;background:var(--white);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px;margin:0 0 6px;}
+  .fc-panel.open{display:block;animation:fcIn .3s ease both;}
+  .fc-panel-label{font-size:.9rem;font-weight:600;color:var(--slate);margin-bottom:12px;}
+  .fc-chip-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+  .fc-chip{min-height:44px;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);color:var(--navy);font-weight:500;font-size:.97rem;cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+  .fc-chip:hover{border-color:var(--blue);}
+  .fc-chip.active{background:var(--blue);border-color:var(--blue);color:var(--white);}
+  .fc-auto{display:none;background:var(--cream);border-radius:8px;padding:14px 16px;margin-top:12px;}
+  .fc-auto.open{display:block;}
+  .fc-auto-label{font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:10px;}
+  .fc-auto-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .fc-auto label{display:block;font-size:.85rem;font-weight:600;color:var(--slate);margin-bottom:5px;}
+  .fc-auto input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--white);font-family:inherit;font-size:1rem;color:var(--ink);}
+  .fc-auto input:focus{outline:none;border-color:var(--blue);}
+  .fc-tally{display:none;margin-top:18px;font-size:.95rem;color:var(--slate);line-height:1.8;}
+  .fc-tally.show{display:block;}
+  .fc-tally b{color:var(--navy);}
+  .fc-tag{display:inline-block;background:var(--white);border:1px solid var(--line-soft);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--navy);font-weight:600;font-size:.84rem;}
+
+  .fc-actions{margin-top:22px;}
+  .fc-continue,.fc-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:15px 30px;border-radius:6px;border:0;background:var(--orange);color:var(--navy);font-weight:700;font-size:1.05rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;}
+  .fc-continue:hover,.fc-submit:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(255,159,15,.35);}
+  .fc-submit{margin-top:8px;}
+  .fc-submit[disabled]{opacity:.6;cursor:wait;transform:none;box-shadow:none;}
+
+  .fc-skip{display:flex;align-items:center;gap:14px;width:100%;margin-top:22px;text-align:left;padding:16px 18px;border-radius:var(--radius);border:2px dashed rgba(18,97,160,.45);background:var(--white);color:var(--navy);cursor:pointer;transition:border-color .15s,transform .15s;}
+  .fc-skip:hover,.fc-skip:active{border-style:solid;border-color:var(--blue);transform:translateY(-2px);}
+  .fc-skip-icon{flex:none;width:46px;height:46px;border-radius:50%;background:rgba(255,159,15,.16);color:var(--orange-deep);display:grid;place-items:center;}
+  .fc-skip-txt{flex:1;display:flex;flex-direction:column;gap:2px;}
+  .fc-skip-txt b{font-family:'Zilla Slab',serif;font-weight:700;font-size:1.2rem;line-height:1.2;}
+  .fc-skip-txt span{font-size:.93rem;color:var(--slate);line-height:1.4;}
+  .fc-skip-arrow{flex:none;color:var(--blue);font-size:1.3rem;font-weight:700;}
+
+  .fc-block{margin-top:22px;}
+  .fc-consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:.85rem;line-height:1.55;color:var(--slate);cursor:pointer;}
+  .fc-consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--blue);}
+  .fc-consent a{color:var(--blue);text-decoration:underline;}
+  .fc-block > .fc-error{margin:-6px 0 12px 34px;}
+  .fc-send-error{color:var(--err);font-size:.92rem;margin-top:14px;display:none;}
+  .fc-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+
+  .fc-confirm{display:none;text-align:center;background:var(--cream);border:1px solid var(--line-soft);border-radius:var(--radius);padding:44px 28px;}
+  .fc-confirm.active{display:block;animation:fcIn .45s ease both;}
+  .fc-confirm-icon{width:64px;height:64px;border-radius:50%;background:var(--orange);color:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+  .fc-confirm h2{font-size:clamp(1.9rem,4vw,2.5rem);margin-bottom:12px;}
+  .fc-confirm p{color:var(--slate);font-size:1.06rem;max-width:460px;margin:0 auto;}
+
+  /* ---------- Footer (matches brysonseguros.com) ---------- */
+  footer{background:var(--cream);border-top:1px solid rgba(7,47,95,.1);padding:44px 0 26px;text-align:center;color:var(--slate);font-size:.95rem;}
+  footer img{height:96px;width:auto;margin:0 auto 14px;display:block;}
+  footer a{color:var(--slate);}
+  footer a:hover{color:var(--blue);}
+  .foot-links{margin-top:6px;}
+  .foot-links a{text-decoration:underline;text-underline-offset:3px;}
+  .foot-bottom{margin-top:22px;padding-top:16px;border-top:1px solid rgba(7,47,95,.12);font-size:.85rem;}
+
+  @media(max-width:760px){
+    .nav-row{padding:4px 20px;}
+    .logo img{height:60px;}
+    .call-btn{padding:11px 16px;}
+    .call-btn .num{display:none;}
+    .wrap{padding:0 18px;}
+    .fc-hero{padding:40px 0 36px;}
+    .fc-lang-grid{grid-template-columns:1fr;}
+    .fc-section{padding:20px 0 64px;}
+    .fc-card{padding:24px 20px;}
+    .fc-card.fc-collapsed{padding:16px 18px;}
+    .fc-field-row{grid-template-columns:1fr;gap:0;}
+    .fc-continue,.fc-submit{width:100%;min-height:56px;}
+    .fc-pill{flex:1 1 auto;}
+    .fc-panel{padding:16px 14px;}
+    .fc-consent{font-size:.88rem;}
+    .fc-consent input{width:24px;height:24px;}
+    .fc-block > .fc-error{margin-left:36px;}
+  }
+  @media(prefers-reduced-motion:reduce){.fc-layer,.fc-card.fc-reveal,.fc-panel.open,.fc-confirm.active,.fc-hero{transition:none;animation:none;}}
+</style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px">
-<p><a href="/find-coverage">Continuar · Continue</a></p>
+<body class="no-lang">
+
+<header class="main">
+  <div class="nav-row">
+    <a class="logo" href="/"><img src="/logo.png" alt="Bryson Insurance Agency"><span class="logo-name"><small id="hdrTag"></small></span></a>
+    <a class="call-btn" id="callBtn" href="tel:9705000005">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span id="callLabel">Llamar</span><span class="num">&nbsp;(970) 500-0005</span>
+    </a>
+  </div>
+</header>
+
+<h1 class="fc-sr" id="pageH1">Encontremos su cobertura · Let's find the right coverage</h1>
+
+<section class="fc-hero">
+  <div class="wrap">
+    <div class="fc-lang-card" id="fcLangCard">
+      <div class="fc-recap"><span id="fcLangRecap"></span><button type="button" class="fc-edit" id="fcLangEdit"></button></div>
+      <p class="eyebrow">Bryson Seguros</p>
+      <h2>¿En qué idioma prefiere que le atendamos?</h2>
+      <p class="fc-lang-sub">Which language do you prefer?</p>
+      <div class="fc-lang-grid">
+        <button type="button" class="fc-lang-btn" data-lang="es"><b>Español</b><span>Continuar en español</span></button>
+        <button type="button" class="fc-lang-btn" data-lang="en"><b>English</b><span>Continue in English</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fc-progress" aria-hidden="true">
+  <div class="wrap">
+    <div class="fc-vial" id="fcVial" style="--f1:0;--f2:0;--f3:0"><i class="fc-layer l1"></i><i class="fc-layer l2"></i><i class="fc-layer l3"></i></div>
+    <ol class="fc-legend" id="fcLegend"><li></li><li></li><li></li></ol>
+  </div>
+</div>
+
+<section class="fc-section">
+  <div class="wrap">
+    <form id="fcForm" novalidate></form>
+    <div class="fc-confirm" id="fcConfirm" role="status">
+      <div class="fc-confirm-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2 id="fcConfirmH"></h2>
+      <p id="fcConfirmMsg"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="/logo.png" alt="Bryson Insurance Agency">
+    <div>1317 Grand Ave Ste 200, Glenwood Springs, CO 81601</div>
+    <div><a href="tel:9705000005">(970) 500-0005</a> · <a href="mailto:hola@brysonseguros.com">hola@brysonseguros.com</a></div>
+    <div class="foot-links"><a href="/privacy-policy.html" id="ftPriv">Política de privacidad</a> · <a href="/terms.html" id="ftTerms">Términos</a></div>
+    <div class="foot-bottom">© 2026 Bryson Seguros · Parte de Bryson Insurance Agency</div>
+  </div>
+</footer>
+
+<script>
+/* ================= Settings ================= */
+const PHONE_DISPLAY = '(970) 500-0005';
+const PHONE_TEL = '9705000005';
+// Web3Forms key: all requests go to team3@bkarrenagency.com
+const WEB3_KEY = 'abb402d4-223c-464f-9e9f-728308dfce77';
+const SITE_LABEL = 'Bryson Seguros website';
+
+/* ================= Copy ================= */
+const T = {
+  es: {
+    htmlLang:'es', title:'Encontremos su cobertura | Bryson Insurance Agency',
+    tag:'We speak English', call:'Llamar', priv:'Política de privacidad', terms:'Términos',
+    langRecap:'Idioma: <span>Español</span>', change:'Cambiar · Change',
+    legend:['Sus datos','Su cobertura','Enviar'],
+    s1h:'¿Cómo se llama?', first:'Nombre', last:'Apellido', firstErr:'Escriba su nombre',
+    nice:n=>`Mucho gusto, ${n}.`, howQ:'¿Cómo prefiere que le contactemos?',
+    methods:{phone:'Llamada',text:'Mensaje de texto',email:'Correo electrónico'},
+    detailLabel:{phone:'Número de teléfono',text:'Número de celular para textos',email:'Correo electrónico'},
+    detailErr:{phone:'Escriba un número de 10 dígitos',text:'Escriba un número de 10 dígitos',email:'Escriba un correo válido'},
+    methodErr:'Escoja cómo prefiere que le contactemos',
+    cont:'Continuar', edit:'Editar',
+    recap:(name,m,v)=>`${name} · ${m} · <span>${v}</span>`,
+    s2h:'¿Qué le gustaría proteger?', s2hint:'Toque una categoría y escoja lo que le interesa. Puede escoger varias cosas.',
+    panelLabel:c=>`${c} — escoja las que apliquen`, skipH:'¿No sabe qué necesita?', skipP:'No hay problema. Un agente le ayuda a escoger.', or:'o',
+    tally:'<b>Su lista:</b> ', tallyMore:'Puede agregar las que quiera.',
+    vehicles:'# de vehículos', drivers:'# de choferes',
+    cats:{business:'Negocio',personal:'Personal',life:'Vida'},
+    offer:{
+      'biz-gl':'Seguro de trabajo (General Liability)','biz-wc':'Workers’ Comp','biz-auto':'Auto comercial / troca de trabajo',
+      'biz-tools':'Herramientas y equipo','biz-bop':'Póliza para dueño de negocio (BOP)','biz-property':'Propiedad comercial','biz-umbrella':'Umbrella comercial',
+      'per-auto':'Auto','per-home':'Casa','per-renters':'Inquilinos (renta)','per-landlord':'Propiedad que renta a otros',
+      'life-term':'Vida a término','life-whole':'Vida entera','life-iul':'IUL','life-unsure':'No sé cuál me conviene'
+    },
+    s3h:'Casi listo', state:'¿En qué estado está?', stateSel:'Seleccione', stateErr:'Seleccione su estado', other:'Otro',
+    notes:'¿Algo más que debamos saber? (opcional)', notesPh:'Por ejemplo: a qué se dedica, cuántos trabajadores tiene, o si necesita el seguro para un contrato.',
+    smsSvc:'Acepto recibir mensajes de texto de Bryson Insurance Agency sobre mi solicitud, mis preguntas, cotizaciones y pólizas. Pueden aplicar tarifas de mensajes y datos. La frecuencia varía. Responda STOP para cancelar o HELP para ayuda.',
+    smsMkt:'Acepto recibir mensajes de texto con ofertas e información. Opcional; no es requisito para recibir ayuda ni una cotización.',
+    smsLinks:'<a href="/privacy-policy.html">Privacidad</a> · <a href="/terms.html">Términos</a>',
+    smsErr:'Para contactarle por texto necesitamos su permiso. Marque la casilla o escoja otra forma de contacto.',
+    submit:'Enviar', sending:'Enviando…',
+    sendErr:`No se pudo enviar. Llámenos o mándenos un texto al ${PHONE_DISPLAY}.`,
+    doneH:'¡Listo!', doneMsg:(n,how,list)=>`Gracias, ${n}. Le contactamos ${how}${list?' sobre '+list:''}, de lunes a viernes de 9 a.m. a 5 p.m.`,
+    how:{phone:'por teléfono',text:'por mensaje de texto',email:'por correo'}, and:' y '
+  },
+  en: {
+    htmlLang:'en', title:'Let’s Find Coverage | Bryson Insurance Agency',
+    tag:'Hablamos español', call:'Call', priv:'Privacy Policy', terms:'Terms',
+    langRecap:'Language: <span>English</span>', change:'Change · Cambiar',
+    legend:['About you','Your coverage','Send'],
+    s1h:'What’s your name?', first:'First name', last:'Last name', firstErr:'Enter your first name',
+    nice:n=>`Nice to hear from you, ${n}.`, howQ:'How would you like us to reach out to you?',
+    methods:{phone:'Phone call',text:'Text message',email:'Email'},
+    detailLabel:{phone:'Phone number',text:'Mobile number for texting',email:'Email address'},
+    detailErr:{phone:'Enter a 10-digit phone number',text:'Enter a 10-digit phone number',email:'Enter a valid email address'},
+    methodErr:'Choose how you’d like us to reach you',
+    cont:'Continue', edit:'Edit',
+    recap:(name,m,v)=>`${name} · ${m} · <span>${v}</span>`,
+    s2h:'What are you looking for?', s2hint:'Pick a category, then choose any coverage you’d like us to look at. Choose as many as apply.',
+    panelLabel:c=>`${c} — select any that apply`, skipH:'Not sure what you need?', skipP:'No problem. An agent will help you figure it out.', or:'or',
+    tally:'<b>Your list so far:</b> ', tallyMore:'Add as many as you like.',
+    vehicles:'# of vehicles', drivers:'# of drivers',
+    cats:{business:'Business',personal:'Personal',life:'Life'},
+    offer:{
+      'biz-gl':'General Liability','biz-wc':'Workers’ Compensation','biz-auto':'Commercial Auto',
+      'biz-tools':'Tools & Equipment','biz-bop':'Business Owner’s Policy','biz-property':'Commercial Property','biz-umbrella':'Commercial Umbrella',
+      'per-auto':'Auto','per-home':'Homeowners','per-renters':'Renters','per-landlord':'Landlord',
+      'life-term':'Term Life','life-whole':'Whole Life','life-iul':'IUL','life-unsure':'Need help deciding'
+    },
+    s3h:'Almost done', state:'What state are you in?', stateSel:'Select', stateErr:'Select your state', other:'Other',
+    notes:'Anything else we should know? (optional)', notesPh:'For example: what kind of work you do, how many employees, or if you need coverage for a contract.',
+    smsSvc:'I agree to receive text messages from Bryson Insurance Agency about my request, my questions, quotes and policies. Message and data rates may apply. Message frequency varies. Reply STOP to cancel or HELP for help.',
+    smsMkt:'I agree to receive text messages with offers and information. Optional; not required to get help or a quote.',
+    smsLinks:'<a href="/privacy-policy.html">Privacy</a> · <a href="/terms.html">Terms</a>',
+    smsErr:'We need your permission to text you. Check the box or choose another contact method.',
+    submit:'Send it our way', sending:'Sending…',
+    sendErr:`Sorry, that didn’t go through. Please call or text us at ${PHONE_DISPLAY}.`,
+    doneH:'You’re all set.', doneMsg:(n,how,list)=>`Thanks, ${n} — we’ll reach out ${how}${list?' about '+list:''}, Monday to Friday, 9 a.m. to 5 p.m.`,
+    how:{phone:'by phone',text:'by text message',email:'by email'}, and:' and '
+  }
+};
+
+const CATS = [
+  {id:'business', offerings:['biz-gl','biz-wc','biz-auto','biz-tools','biz-bop','biz-property','biz-umbrella']},
+  {id:'personal', offerings:['per-auto','per-home','per-renters','per-landlord']},
+  {id:'life',     offerings:['life-term','life-whole','life-iul','life-unsure']}
+];
+const NEEDS_AUTO = ['biz-auto','per-auto'];
+const STATES = ['Colorado','Texas','Utah','Montana','California'];
+
+/* ================= State ================= */
+const S = {
+  lang:null, unlocked:1, collapsed1:false,
+  first:'', last:'', method:'', contact:'',
+  open:{}, picked:new Set(), auto:{}, state:'', notes:'', smsSvc:false, smsMkt:false, website:''
+};
+const qs = new URLSearchParams(location.search);
+function detectApp(){
+  const ua = navigator.userAgent || '';
+  if (/musical_ly|BytedanceWebview|TikTok|trill_/i.test(ua)) return 'tiktok';
+  if (/Instagram/i.test(ua)) return 'instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) return 'facebook';
+  if (/WhatsApp/i.test(ua)) return 'whatsapp';
+  if (/Snapchat/i.test(ua)) return 'snapchat';
+  if (/LinkedInApp/i.test(ua)) return 'linkedin';
+  return '';
+}
+function externalReferrer(){
+  try { const h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h : ''; } catch(e){ return ''; }
+}
+// Where the visitor came from: ?src= tag, else the app they opened the link in, else the site that linked here
+const SOURCE = qs.get('src') || qs.get('utm_source') || detectApp() || externalReferrer() || 'direct';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = s => s.replace(/\D/g,'');
+const plus = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M7 1V13M1 7H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function contactValid(){
+  if(!S.method || !S.contact.trim()) return false;
+  return S.method==='email' ? /^\S+@\S+\.[A-Za-z]{2,}$/.test(S.contact.trim()) : digits(S.contact).length>=10;
+}
+
+/* ================= Rendering ================= */
+function render(revealStep){
+  const t = T[S.lang];
+  document.documentElement.lang = t.htmlLang;
+  document.title = t.title;
+  $('callLabel').textContent = t.call;
+  $('ftPriv').textContent = t.priv; $('ftTerms').textContent = t.terms;
+  [...$('fcLegend').children].forEach((li,i)=>li.textContent = t.legend[i]);
+  $('fcLangRecap').innerHTML = t.langRecap; $('fcLangEdit').textContent = t.change;
+
+  const nameOk = !!S.first.trim();
+  const mBtns = Object.keys(t.methods).map(m=>`<button type="button" class="fc-pill${S.method===m?' active':''}" data-method="${m}">${t.methods[m]}</button>`).join('');
+  const detail = S.method ? `
+      <div class="fc-field" id="fcContactWrap">
+        <label for="fcContact">${t.detailLabel[S.method]}</label>
+        <input id="fcContact" type="${S.method==='email'?'email':'tel'}" inputmode="${S.method==='email'?'email':'tel'}" autocomplete="${S.method==='email'?'email':'tel'}" placeholder="${S.method==='email'?(S.lang==='es'?'usted@ejemplo.com':'you@example.com'):'(970) 555-0123'}" value="${esc(S.contact)}">
+        <div class="fc-error">${t.detailErr[S.method]}</div>
+      </div>` : '';
+  const fullName = (S.first.trim()+' '+S.last.trim()).trim();
+
+  const step1 = `
+    <div class="fc-card${S.collapsed1?' fc-collapsed':''}${revealStep===1?' fc-reveal':''}" id="fcStep1">
+      <div class="fc-recap"><span>${S.method?t.recap(esc(fullName), t.methods[S.method], esc(S.contact.trim())):''}</span><button type="button" class="fc-edit" data-act="edit1">${t.edit}</button></div>
+      <h3>${t.s1h}</h3>
+      <div class="fc-field-row">
+        <div class="fc-field" id="fcFirstWrap">
+          <input type="text" id="fcFirst" placeholder="${t.first}" autocomplete="given-name" value="${esc(S.first)}">
+          <div class="fc-error">${t.firstErr}</div>
+        </div>
+        <div class="fc-field">
+          <input type="text" id="fcLast" placeholder="${t.last}" autocomplete="family-name" value="${esc(S.last)}">
+        </div>
+      </div>
+      <div id="fcContactStep" style="${nameOk?'':'display:none'}">
+        <p class="fc-nice-msg" id="fcNice">${nameOk?esc(t.nice(S.first.trim())):''}</p>
+        <p class="fc-q">${t.howQ}</p>
+        <div class="fc-pills" id="fcMethods">${mBtns}</div>
+        <div class="fc-error" id="fcMethodErr">${t.methodErr}</div>
+        ${detail}
+        ${S.unlocked===1?`<div class="fc-actions"><button type="button" class="fc-continue" data-act="next2">${t.cont} →</button></div>`:''}
+      </div>
+    </div>`;
+
+  let step2 = '';
+  if(S.unlocked>=2){
+    const cats = CATS.map(c=>{
+      const label = t.cats[c.id];
+      const chips = c.offerings.map(o=>`<button type="button" class="fc-chip${S.picked.has(o)?' active':''}" data-offer="${o}">${t.offer[o]}</button>`).join('');
+      const autos = c.offerings.filter(o=>NEEDS_AUTO.includes(o)).map(o=>{
+        const a = S.auto[o]||{};
+        return `<div class="fc-auto${S.picked.has(o)?' open':''}" id="auto-${o}">
+          <div class="fc-auto-label">${t.offer[o]}</div>
+          <div class="fc-auto-row">
+            <div><label for="${o}-v">${t.vehicles}</label><input type="number" min="0" inputmode="numeric" id="${o}-v" data-auto="${o}" data-k="vehicles" value="${esc(a.vehicles||'')}"></div>
+            <div><label for="${o}-d">${t.drivers}</label><input type="number" min="0" inputmode="numeric" id="${o}-d" data-auto="${o}" data-k="drivers" value="${esc(a.drivers||'')}"></div>
+          </div></div>`;
+      }).join('');
+      return `<button type="button" class="fc-pill fc-cat${S.open[c.id]?' active':''}" data-cat="${c.id}" aria-expanded="${!!S.open[c.id]}">${label} ${plus}</button>
+        <div class="fc-panel${S.open[c.id]?' open':''}" id="panel-${c.id}">
+          <div class="fc-panel-label">${t.panelLabel(label)}</div>
+          <div class="fc-chip-wrap">${chips}</div>${autos}
+        </div>`;
+    }).join('');
+    step2 = `
+    <div class="fc-card${revealStep===2?' fc-reveal':''}" id="fcStep2">
+      <h3>${t.s2h}</h3>
+      <p class="fc-hint">${t.s2hint}</p>
+      <div class="fc-pills" id="fcCats">${cats}</div>
+      <div class="fc-tally" id="fcTally" aria-live="polite"></div>
+      ${S.unlocked===2?`<div id="fcStep2Actions"></div>`:''}
+    </div>`;
+  }
+
+  let step3 = '';
+  if(S.unlocked>=3){
+    const opts = STATES.map(s=>`<option${S.state===s?' selected':''}>${s}</option>`).join('') + `<option value="Other"${S.state==='Other'?' selected':''}>${t.other}</option>`;
+    step3 = `
+    <div class="fc-card${revealStep===3?' fc-reveal':''}" id="fcStep3">
+      <h3>${t.s3h}</h3>
+      <div class="fc-field" id="fcStateWrap">
+        <label for="fcState">${t.state}</label>
+        <select id="fcState"><option value="">${t.stateSel}</option>${opts}</select>
+        <div class="fc-error">${t.stateErr}</div>
+      </div>
+      <div class="fc-field">
+        <label for="fcNotes">${t.notes}</label>
+        <textarea id="fcNotes" placeholder="${t.notesPh}">${esc(S.notes)}</textarea>
+      </div>
+      <div class="fc-block" id="fcSmsBlock">
+        <label class="fc-consent"><input type="checkbox" id="fcSmsSvc"${S.smsSvc?' checked':''}><span>${t.smsSvc} ${t.smsLinks}</span></label>
+        <div class="fc-error">${t.smsErr}</div>
+        <label class="fc-consent"><input type="checkbox" id="fcSmsMkt"${S.smsMkt?' checked':''}><span>${t.smsMkt}</span></label>
+      </div>
+      <div class="fc-hp" aria-hidden="true"><input type="checkbox" name="botcheck" id="fcBot" tabindex="-1"></div>
+      <button type="submit" class="fc-submit" id="fcSubmit">${t.submit}</button>
+      <p class="fc-send-error" id="fcSendErr">${t.sendErr}</p>
+    </div>`;
+  }
+
+  $('fcForm').innerHTML = step1 + step2 + step3;
+  updateTally(); updateVial();
+}
+
+const ICON_Q = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
+function updateActions(){
+  const el = $('fcStep2Actions'); if(!el) return;
+  const t = T[S.lang];
+  const skip = `<button type="button" class="fc-skip" data-act="unsure"><span class="fc-skip-icon">${ICON_Q}</span><span class="fc-skip-txt"><b>${t.skipH}</b><span>${t.skipP}</span></span><span class="fc-skip-arrow">→</span></button>`;
+  el.innerHTML = S.picked.size
+    ? `<div class="fc-actions"><button type="button" class="fc-continue" data-act="next3">${t.cont} →</button></div>`
+    : skip;
+}
+function updateTally(){
+  updateActions();
+  const el = $('fcTally'); if(!el) return;
+  const t = T[S.lang];
+  const list = [...S.picked].map(o=>t.offer[o]);
+  if(list.length){ el.innerHTML = t.tally + list.map(l=>`<span class="fc-tag">${esc(l)}</span>`).join('') + '<br>' + t.tallyMore; el.classList.add('show'); }
+  else el.classList.remove('show');
+}
+
+function updateVial(){
+  const f1 = S.unlocked>1 ? 1 : (S.first.trim() ? (contactValid()?.8:.4) : 0);
+  const f2 = S.unlocked>2 ? 1 : (S.unlocked===2 ? (S.picked.size?.55:.1) : 0);
+  const f3 = S.done ? 1 : (S.unlocked===3 ? .35 : 0);
+  const v = $('fcVial');
+  v.style.setProperty('--f1',f1); v.style.setProperty('--f2',f2); v.style.setProperty('--f3',f3);
+  [...$('fcLegend').children].forEach((li,i)=>li.classList.toggle('full',[f1,f2,f3][i]>=1));
+}
+
+function scrollToId(id){
+  const el = $(id); if(!el) return;
+  setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60);
+}
+
+/* ================= Language ================= */
+function setLang(lang, fromUser){
+  const first = !S.lang;
+  S.lang = lang;
+  document.querySelectorAll('.fc-lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  $('fcLangCard').classList.add('fc-collapsed');
+  document.body.classList.remove('no-lang');
+  render(first ? 1 : 0);
+  if(first && fromUser){ scrollToId('fcStep1'); setTimeout(()=>{ const f=$('fcFirst'); if(f && !('ontouchstart' in window)) f.focus({preventScroll:true}); },400); }
+}
+document.querySelectorAll('.fc-lang-btn').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+$('fcLangEdit').addEventListener('click',()=>$('fcLangCard').classList.remove('fc-collapsed'));
+
+/* ================= Interactions ================= */
+const form = $('fcForm');
+
+form.addEventListener('input', e=>{
+  const el = e.target;
+  if(el.id==='fcFirst' || el.id==='fcLast'){
+    S[el.id==='fcFirst'?'first':'last'] = el.value;
+    const ok = !!S.first.trim();
+    $('fcContactStep').style.display = ok ? '' : 'none';
+    $('fcNice').textContent = ok ? T[S.lang].nice(S.first.trim()) : '';
+    if(ok) $('fcFirstWrap').classList.remove('invalid');
+  }
+  if(el.id==='fcContact'){ S.contact = el.value; if(contactValid()) $('fcContactWrap').classList.remove('invalid'); }
+  if(el.dataset.auto){ (S.auto[el.dataset.auto] ||= {})[el.dataset.k] = el.value; }
+  if(el.id==='fcNotes') S.notes = el.value;
+  updateVial();
+});
+form.addEventListener('change', e=>{
+  const el = e.target;
+  if(el.id==='fcState'){ S.state = el.value; if(el.value) $('fcStateWrap').classList.remove('invalid'); }
+  if(el.id==='fcSmsSvc'){ S.smsSvc = el.checked; if(el.checked) $('fcSmsBlock').classList.remove('invalid'); }
+  if(el.id==='fcSmsMkt') S.smsMkt = el.checked;
+});
+form.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox'){
+    e.preventDefault();
+    if(S.unlocked===1) goStep2();
+    else if(S.unlocked===2) goStep3();
+  }
+});
+
+form.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b || b.type==='submit') return;
+  if(b.dataset.method){
+    if(S.method !== b.dataset.method){
+      const wasPhone = S.method && S.method!=='email', isPhone = b.dataset.method!=='email';
+      if(wasPhone!==isPhone) S.contact = '';
+      S.method = b.dataset.method;
+      render();
+      const c = $('fcContact'); if(c) c.focus();
+    }
+    return;
+  }
+  if(b.dataset.cat){
+    S.open[b.dataset.cat] = !S.open[b.dataset.cat];
+    b.classList.toggle('active', S.open[b.dataset.cat]);
+    b.setAttribute('aria-expanded', S.open[b.dataset.cat]);
+    $('panel-'+b.dataset.cat).classList.toggle('open', S.open[b.dataset.cat]);
+    return;
+  }
+  if(b.dataset.offer){
+    const o = b.dataset.offer;
+    S.picked.has(o) ? S.picked.delete(o) : S.picked.add(o);
+    b.classList.toggle('active', S.picked.has(o));
+    const a = $('auto-'+o); if(a) a.classList.toggle('open', S.picked.has(o));
+    updateTally(); updateVial();
+    return;
+  }
+  const act = b.dataset.act;
+  if(act==='next2') goStep2();
+  if(act==='next3') goStep3();
+  if(act==='unsure'){ S.unsure = true; goStep3(); }
+  if(act==='edit1'){ S.collapsed1 = false; $('fcStep1').classList.remove('fc-collapsed'); }
+});
+
+function validateStep1(){
+  let ok = true;
+  if(!S.first.trim()){ $('fcFirstWrap').classList.add('invalid'); $('fcFirst').focus(); return false; }
+  const mErr = $('fcMethodErr');
+  if(!S.method){ mErr.style.display='block'; ok = false; } else mErr.style.display='none';
+  if(S.method && !contactValid()){ $('fcContactWrap').classList.add('invalid'); $('fcContact').focus(); ok = false; }
+  return ok;
+}
+function goStep2(){
+  if(!validateStep1()) return;
+  if(S.unlocked<2){ S.unlocked = 2; S.collapsed1 = true; render(2); scrollToId('fcStep2'); }
+  else { S.collapsed1 = true; $('fcStep1').classList.add('fc-collapsed'); render(); }
+}
+function goStep3(){
+  if(S.unlocked<3){ S.unlocked = 3; render(3); scrollToId('fcStep3'); }
+}
+
+/* ================= Submit ================= */
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  if(S.unlocked<3){ S.unlocked===1 ? goStep2() : goStep3(); return; }
+  const t = T[S.lang];
+
+  if(!validateStep1()){ S.collapsed1=false; $('fcStep1').classList.remove('fc-collapsed'); scrollToId('fcStep1'); return; }
+  if(!S.state){ $('fcStateWrap').classList.add('invalid'); $('fcState').focus(); return; }
+  if(S.method==='text' && !S.smsSvc){ $('fcSmsBlock').classList.add('invalid'); $('fcSmsSvc').focus(); return; }
+  if($('fcBot').checked) return;
+
+  const pickedEn = [...S.picked].map(o=>T.en.offer[o]);
+  const autoLines = NEEDS_AUTO.filter(o=>S.picked.has(o) && S.auto[o]).map(o=>`${T.en.offer[o]}: ${S.auto[o].vehicles||'?'} vehicles, ${S.auto[o].drivers||'?'} drivers`);
+  const isBiz = [...S.picked].some(o=>o.startsWith('biz-')) && ![...S.picked].some(o=>!o.startsWith('biz-'));
+  const langName = S.lang==='es' ? 'SPANISH' : 'English';
+
+  const payload = {
+    access_key: WEB3_KEY,
+    subject: `${S.lang==='es'?'[ESPAÑOL] ':''}Find Coverage Request${isBiz?' (Business)':''} - ${SITE_LABEL}`,
+    from_name: 'Bryson Seguros Website',
+    'Preferred language': langName,
+    'Name': (S.first.trim()+' '+S.last.trim()).trim(),
+    'Contact method': T.en.methods[S.method],
+    [T.en.detailLabel[S.method]]: S.contact.trim(),
+    'State': S.state,
+    'Coverage interested in': pickedEn.join(', ') || (S.unsure ? 'Not sure — wants an agent to help them choose' : 'Not specified'),
+    'Vehicles / drivers': autoLines.join('; ') || '—',
+    'Notes': S.notes.trim() || '—',
+    'SMS consent (quote/policy)': S.smsSvc ? 'Yes' : 'No',
+    'SMS consent (marketing)': S.smsMkt ? 'Yes' : 'No',
+    'Source': SOURCE,
+    'Page': location.href,
+    botcheck: false
+  };
+  if(S.method==='email') payload.replyto = S.contact.trim();
+
+  const btn = $('fcSubmit'), err = $('fcSendErr');
+  err.style.display = 'none'; btn.disabled = true; btn.textContent = t.sending;
+
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+    .then(r=>r.json()).then(j=>{ if(!j.success) throw new Error(j.message); done(); })
+    .catch(()=>{ err.style.display='block'; btn.disabled=false; btn.textContent=t.submit; });
+});
+
+function done(){
+  const t = T[S.lang];
+  const list = [...S.picked].map(o=>t.offer[o]);
+  const listTxt = list.length>1 ? list.slice(0,-1).join(', ')+t.and+list[list.length-1] : (list[0]||'');
+  S.done = true; updateVial();
+  $('fcConfirmH').textContent = t.doneH;
+  $('fcConfirmMsg').textContent = t.doneMsg(S.first.trim(), t.how[S.method], listTxt);
+  form.style.display = 'none';
+  document.querySelector('.fc-hero').style.display = 'none'; document.querySelector('.fc-progress').style.display = 'none';
+  $('fcConfirm').classList.add('active');
+  window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+
+/* ================= Init ================= */
+(function(){
+  const h = document.querySelector('header.main');
+  const set = ()=>document.documentElement.style.setProperty('--hdr',(h.offsetHeight-1)+'px');
+  set(); addEventListener('resize', set);
+  const l = (qs.get('lang')||'').toLowerCase();
+  if(l==='es' || l==='en') setLang(l,false);
+})();
+</script>
 </body>
 </html>
