@@ -20,7 +20,7 @@
   :root{
     --navy:#072F5F; --blue:#1261A0; --orange:#FF9F0F; --orange-deep:#F08C00; --cream:#FAF7F1; --white:#FFFFFF;
     --ink:#16273B; --slate:#55677A; --line:rgba(7,47,95,.2); --line-soft:rgba(7,47,95,.08);
-    --err:#C0392B; --radius:10px; --hdr:80px;
+    --err:#C0392B; --radius:10px; --hdr:0px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
@@ -40,7 +40,10 @@
   .call-btn svg{width:17px;height:17px;}
 
   /* ---------- Hero / language ---------- */
-  .fc-hero{background:linear-gradient(155deg,var(--navy) 0%,var(--blue) 100%);padding:64px 0 60px;color:var(--white);transition:padding .3s ease;}
+  .fc-hero{background:linear-gradient(155deg,var(--navy) 0%,var(--blue) 100%);padding:44px 0 56px;color:var(--white);transition:padding .3s ease;}
+  .fc-hero-logo{display:block;width:200px;margin-bottom:26px;}
+  .fc-hero-logo img{width:100%;height:auto;display:block;}
+  body:not(.no-lang) .fc-hero-logo{width:120px;margin-bottom:12px;}
   .eyebrow{font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
   .fc-lang-card h2{color:var(--white);font-size:clamp(2rem,4.6vw,2.9rem);margin-bottom:10px;}
   .fc-lang-sub{color:rgba(255,255,255,.78);font-size:1.15rem;margin-bottom:30px;}
@@ -169,7 +172,8 @@
     .call-btn{padding:11px 16px;}
     .call-btn .num{display:none;}
     .wrap{padding:0 18px;}
-    .fc-hero{padding:40px 0 36px;}
+    .fc-hero{padding:28px 0 34px;}
+    .fc-hero-logo{width:170px;margin-bottom:20px;}
     .fc-lang-grid{grid-template-columns:1fr;}
     .fc-section{padding:20px 0 64px;}
     .fc-card{padding:24px 20px;}
@@ -187,20 +191,12 @@
 </head>
 <body class="no-lang">
 
-<header class="main">
-  <div class="nav-row">
-    <a class="logo" href="/"><img src="/logo.png" alt="Bryson Insurance Agency"><span class="logo-name"><small id="hdrTag"></small></span></a>
-    <a class="call-btn" id="callBtn" href="tel:9705000005">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-      <span id="callLabel">Llamar</span><span class="num">&nbsp;(970) 500-0005</span>
-    </a>
-  </div>
-</header>
 
 <h1 class="fc-sr" id="pageH1">Encontremos su cobertura · Let's find the right coverage</h1>
 
 <section class="fc-hero">
   <div class="wrap">
+    <a href="/" class="fc-hero-logo"><img src="/logo-white.png" alt="Bryson Insurance Agency" width="640" height="335"></a>
     <div class="fc-lang-card" id="fcLangCard">
       <div class="fc-recap"><span id="fcLangRecap"></span><button type="button" class="fc-edit" id="fcLangEdit"></button></div>
       <p class="eyebrow">Bryson Seguros</p>
@@ -371,7 +367,6 @@ function render(revealStep){
   const t = T[S.lang];
   document.documentElement.lang = t.htmlLang;
   document.title = t.title;
-  $('callLabel').textContent = t.call;
   $('ftPriv').textContent = t.priv; $('ftTerms').textContent = t.terms;
   [...$('fcLegend').children].forEach((li,i)=>li.textContent = t.legend[i]);
   $('fcLangRecap').innerHTML = t.langRecap; $('fcLangEdit').textContent = t.change;
@@ -655,9 +650,6 @@ function done(){
 
 /* ================= Init ================= */
 (function(){
-  const h = document.querySelector('header.main');
-  const set = ()=>document.documentElement.style.setProperty('--hdr',(h.offsetHeight-1)+'px');
-  set(); addEventListener('resize', set);
   const l = (qs.get('lang')||'').toLowerCase();
   if(l==='es' || l==='en') setLang(l,false);
 })();
