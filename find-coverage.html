@@ -246,9 +246,8 @@
 /* ================= Settings ================= */
 const PHONE_DISPLAY = '(970) 500-0005';
 const PHONE_TEL = '9705000005';
-// Web3Forms keys — same ones brysoninsuranceagency.com/find-coverage uses
-const WEB3_KEY_COMMERCIAL = '94f815cd-39fe-4fed-a602-f93aca8d8c45'; // -> commercial@bkarrenagency.com
-const WEB3_KEY_SALES      = 'ce569b44-9947-4d73-89e7-260d94e2511b'; // -> bryson@bkarrenagency.com
+// Web3Forms key: all requests go to team3@bkarrenagency.com
+const WEB3_KEY = 'ce569b44-9947-4d73-89e7-260d94e2511b';
 const SITE_LABEL = 'Bryson Seguros website';
 
 /* ================= Copy ================= */
@@ -600,7 +599,7 @@ form.addEventListener('submit', e=>{
   const langName = S.lang==='es' ? 'SPANISH' : 'English';
 
   const payload = {
-    access_key: isBiz ? WEB3_KEY_COMMERCIAL : WEB3_KEY_SALES,
+    access_key: WEB3_KEY,
     subject: `${S.lang==='es'?'[ESPAÑOL] ':''}Find Coverage Request${isBiz?' (Business)':''} - ${SITE_LABEL}`,
     from_name: 'Bryson Seguros Website',
     'Preferred language': langName,

@@ -459,13 +459,11 @@
       const btn = quoteForm.querySelector('button[type="submit"]');
       if (quoteForm.botcheck && quoteForm.botcheck.checked) return;
 
-      // Web3Forms: commercial-only requests go to commercial@, everything else to bryson@
-      const KEY_COMMERCIAL = '94f815cd-39fe-4fed-a602-f93aca8d8c45';
-      const KEY_SALES = 'ce569b44-9947-4d73-89e7-260d94e2511b';
-      const isBiz = interests.length === 1 && interests[0] === 'Comercial';
+      // Web3Forms: all requests go to team3@bkarrenagency.com
+      const WEB3_KEY = 'ce569b44-9947-4d73-89e7-260d94e2511b';
 
       const payload = {
-        access_key: isBiz ? KEY_COMMERCIAL : KEY_SALES,
+        access_key: WEB3_KEY,
         subject: '[ESPAÑOL] Nueva solicitud de cotización - ' + name + ' - Bryson Seguros website',
         from_name: 'Bryson Seguros Website',
         replyto: email,
